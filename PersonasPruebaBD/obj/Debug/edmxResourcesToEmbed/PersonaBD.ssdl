@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PersonasModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Paises">
+    <Key>
+      <PropertyRef Name="IdPais" />
+    </Key>
+    <Property Name="IdPais" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CodigoPais" Type="char" MaxLength="2" Nullable="false" />
+    <Property Name="NombrePais" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="EsPorDefecto" Type="bit" />
+  </EntityType>
+  <EntityType Name="Personas">
+    <Key>
+      <PropertyRef Name="IdPersona" />
+    </Key>
+    <Property Name="IdPersona" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nombre" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Apellidos" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="NumeroIdentificacion" Type="int" Nullable="false" />
+    <Property Name="FechaNacimiento" Type="date" Nullable="false" />
+    <Property Name="Sexo" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="IdPais" Type="int" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'Personas.dbo.view_PersonasPaisPorDefecto' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="view_PersonasPaisPorDefecto">
+    <Key>
+      <PropertyRef Name="Nombre" />
+      <PropertyRef Name="Apellidos" />
+      <PropertyRef Name="NumeroIdentificacion" />
+      <PropertyRef Name="Sexo" />
+    </Key>
+    <Property Name="Nombre" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="Apellidos" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="NumeroIdentificacion" Type="int" Nullable="false" />
+    <Property Name="Sexo" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="FechaNacimiento" Type="nvarchar" MaxLength="4000" />
+  </EntityType>
+  <Association Name="FK_Personas_paises">
+    <End Role="Paises" Type="Self.Paises" Multiplicity="0..1" />
+    <End Role="Personas" Type="Self.Personas" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Paises">
+        <PropertyRef Name="IdPais" />
+      </Principal>
+      <Dependent Role="Personas">
+        <PropertyRef Name="IdPais" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="fn_ContarPersonasPorPais" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int">
+    <Parameter Name="CodigoPais" Type="char" Mode="In" />
+  </Function>
+  <Function Name="ProRenombrarMayores" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Nombre" Type="nvarchar" Mode="In" />
+    <Parameter Name="Edad" Type="int" Mode="In" />
+  </Function>
+  <EntityContainer Name="PersonasModelStoreContainer">
+    <EntitySet Name="Paises" EntityType="Self.Paises" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Personas" EntityType="Self.Personas" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="view_PersonasPaisPorDefecto" EntityType="Self.view_PersonasPaisPorDefecto" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [view_PersonasPaisPorDefecto].[Nombre] AS [Nombre], 
+    [view_PersonasPaisPorDefecto].[Apellidos] AS [Apellidos], 
+    [view_PersonasPaisPorDefecto].[NumeroIdentificacion] AS [NumeroIdentificacion], 
+    [view_PersonasPaisPorDefecto].[Sexo] AS [Sexo], 
+    [view_PersonasPaisPorDefecto].[FechaNacimiento] AS [FechaNacimiento]
+    FROM [dbo].[view_PersonasPaisPorDefecto] AS [view_PersonasPaisPorDefecto]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_Personas_paises" Association="Self.FK_Personas_paises">
+      <End Role="Paises" EntitySet="Paises" />
+      <End Role="Personas" EntitySet="Personas" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,17 @@
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\PersonasPruebaBAL.dll.config
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\PersonasPruebaBAL.dll
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\PersonasPruebaBAL.pdb
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\EntityFramework.dll
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\EntityFramework.SqlServer.dll
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\Newtonsoft.Json.dll
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\PersonasPruebaBD.dll
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\PersonasPruebaBD.pdb
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\PersonasPruebaBD.dll.config
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\EntityFramework.xml
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\EntityFramework.SqlServer.xml
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\bin\Debug\Newtonsoft.Json.xml
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\obj\Debug\PersonasPruebaBAL.csproj.AssemblyReference.cache
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\obj\Debug\PersonasPruebaBAL.csproj.CoreCompileInputs.cache
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\obj\Debug\Personas.45A54EFF.Up2Date
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\obj\Debug\PersonasPruebaBAL.dll
+D:\Pruebas API\Vehiculo\PersonaPrueba\PersonasPruebaBAL\obj\Debug\PersonasPruebaBAL.pdb

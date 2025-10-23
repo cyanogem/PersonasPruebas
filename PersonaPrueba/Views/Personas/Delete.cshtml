@@ -1,0 +1,76 @@
+﻿@model PersonasPruebaBD.Personas
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Eliminar Persona</title>
+</head>
+<body>
+    <h3>Estas Seguro de eliminar esta Persona?</h3>
+    <div>
+        <h4>Personas</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(personas => personas.Nombre)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(personas => personas.Nombre)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(personas => personas.Apellidos)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(personas => personas.Apellidos)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(personas => personas.NumeroIdentificacion)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(personas => personas.NumeroIdentificacion)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(personas => personas.FechaNacimiento)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(personas => personas.FechaNacimiento)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(personas => personas.Sexo)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(personas => personas.Sexo)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(personas => personas.Paises.NombrePais)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(personas => personas.Paises.NombrePais)
+            </dd>
+    
+        </dl>
+    
+        @using (Html.BeginForm()) {
+            @Html.AntiForgeryToken()
+    
+    <div class="form-actions no-color">
+        <input type="submit" value="Eliminar" class="btn btn-danger" /> |
+        <a class="btn btn-danger" href="@Url.Action("Index", "Personas")">Volver</a>
+    </div>
+        }
+    </div>
+</body>
+</html>

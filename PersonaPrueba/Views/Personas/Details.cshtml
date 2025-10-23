@@ -1,0 +1,70 @@
+﻿@model PersonasPruebaBD.Personas
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+</head>
+<body>
+    <div>
+        <h4>Personas</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Nombre)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Apellidos)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Apellidos)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.NumeroIdentificacion)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.NumeroIdentificacion)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.FechaNacimiento)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.FechaNacimiento)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Sexo)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Sexo)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.Paises.CodigoPais)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.Paises.CodigoPais)
+            </dd>
+    
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.IdPersona }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

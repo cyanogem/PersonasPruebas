@@ -1,0 +1,67 @@
+﻿@model IEnumerable<PersonasPruebaBAL.Models.PersonasDTO>
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+    <p>
+        <a class="btn btn-success" href="@Url.Action("Create","Personas")">Nuevo Registro</a>
+    </p>
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(personas => personas.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(personas => personas.Apellidos)
+            </th>
+            <th>
+                @Html.DisplayNameFor(personas => personas.NumeroIdentificacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(personas => personas.FechaNacimiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(personas => personas.Sexo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(personas => personas.Pais)
+            </th>
+            <th></th>
+        </tr>
+    
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Apellidos)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumeroIdentificacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaNacimiento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sexo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pais)
+            </td>
+            <td>
+                <a class="btn btn-warning" href="@Url.Action("Edit",   "Personas", new { id = item.IdPersona })">Editar</a>
+                <a class="btn btn-danger" href="@Url.Action("Delete", "Personas", new { id = item.IdPersona })">Eliminar</a>
+
+            </td>
+        </tr>
+    }
+    
+    </table>
+</body>
+</html>
